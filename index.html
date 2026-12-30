@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap');
+
+  :root{
+    --pink:#ff6fa5;
+    --pink-dark:#e8407f;
+    --bg1:#ffe0ec;
+    --bg2:#cdeffd;
+    --card:#fffaf8;
+    --text:#5a3d52;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    font-family:'Poppins', sans-serif;
+    color:var(--text);
+  }
+
+  body{
+    min-height:100vh;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex; align-items:center; justify-content:center;
+    overflow-x:hidden; position:relative; padding:24px;
+  }
+
+  .floaty{
+    position:fixed; bottom:-15%; pointer-events:none; opacity:0.85;
+    animation:floatUp linear infinite; z-index:0; user-select:none;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) rotate(0deg); }
+    100%{ transform:translateY(-120vh) rotate(20deg); }
+  }
+
+  .screen{ position:relative; z-index:1; width:100%; display:flex; justify-content:center; }
+  .hidden{ display:none !important; }
+
+  .card{
+    background:var(--card);
+    border-radius:28px;
+    padding:36px 32px;
+    max-width:560px; width:100%;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(232,64,127,0.18);
+  }
+
+  h1.lock-title{ font-size:1.6rem; margin:0 0 6px; }
+  .sub{ opacity:0.75; margin:0 0 24px; font-size:0.95rem; }
+
+  .lock-row{
+    display:flex; align-items:center; justify-content:center;
+    gap:18px; flex-wrap:wrap;
+  }
+
+  .gif-slot img{
+    width:110px; height:110px; object-fit:cover;
+    border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  .input-wrap{ display:flex; flex-direction:column; align-items:center; gap:12px; min-width:180px; }
+
+  #codeInput{
+    font-family:'Poppins',sans-serif;
+    font-size:1.2rem; letter-spacing:3px; text-align:center;
+    padding:12px 14px; border-radius:14px; border:2px solid #ffc2d9;
+    width:190px; outline:none;
+  }
+  #codeInput:focus{ border-color:var(--pink); }
+
+  #unlockBtn{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:1rem;
+    background:var(--pink); color:#fff; border:none; border-radius:14px;
+    padding:12px 26px; cursor:pointer; transition:transform 0.15s ease;
+  }
+  #unlockBtn:hover{ transform:scale(1.05); background:var(--pink-dark); }
+
+  #errorMsg{ color:var(--pink-dark); font-size:0.9rem; margin:0; }
+
+  @keyframes shake{
+    10%,90%{ transform:translateX(-2px); }
+    20%,80%{ transform:translateX(4px); }
+    30%,50%,70%{ transform:translateX(-8px); }
+    40%,60%{ transform:translateX(8px); }
+  }
+  .shake{ animation:shake 0.5s; }
+
+  .bday-title{
+    font-family:'Pacifico', cursive; font-weight:400;
+    font-size:2.6rem; color:var(--pink-dark); margin:0 0 4px;
+    line-height:1.2;
+  }
+  #bdayName{ font-size:1.4rem; margin:0 0 20px; font-weight:500; }
+
+  .photo-frame{
+    margin:0 auto 18px; width:220px; height:220px;
+    border-radius:50%; overflow:hidden; border:6px solid #ffe0ec;
+    box-shadow:0 10px 25px rgba(232,64,127,0.25);
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; }
+
+  #bdayMessage{ font-size:1.05rem; line-height:1.6; margin:0 0 22px; white-space:pre-line; }
+
+  .gif-row{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .gif-row img{ width:130px; height:130px; object-fit:cover; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+
+  @media (max-width:480px){
+    .card{ padding:28px 18px; }
+    .bday-title{ font-size:2.1rem; }
+    .photo-frame{ width:170px; height:170px; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+================================================================================
+  QUICK CUSTOMIZATION GUIDE — everything you can change lives in these spots:
+  1. SECRET CODE        → near the bottom, inside <script>, search "SECRET_CODE"
+  2. GIFS (4 slots)     → search "GIF SLOT" below, replace each src="..."
+  3. PHOTO              → search "PHOTO SLOT" below, replace the src="..."
+  4. NAME               → search "NAME —" below
+  5. MESSAGE ("matter") → search "MESSAGE —" below
+================================================================================
+-->
+
+<!-- ============================= LOCK SCREEN ============================= -->
+<div id="lockScreen" class="screen">
+  <div class="card">
+    <h1 class="lock-title">🔒 A Little Surprise 🔒</h1>
+    <p class="sub">Enter the secret code to unlock it…</p>
+    <div class="lock-row">
+      <div class="gif-slot">
+        <!-- 🎀 GIF SLOT 1 — replace src with your own gif link or filename -->
+        <img src="GIF 1.gif" alt="cute gif">
+      </div>
+      <div class="input-wrap">
+        <input type="text" id="codeInput" placeholder="Enter code" autocomplete="off" autofocus>
+        <button id="unlockBtn">Unlock 🎉</button>
+        <p id="errorMsg" class="hidden">Not quite — try again! 💕</p>
+      </div>
+      <div class="gif-slot">
+        <!-- 🎀 GIF SLOT 2 — replace src with your own gif link or filename -->
+        <img src="GIF 2.gif" alt="cute gif">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================== BIRTHDAY SCREEN ============================ -->
+<div id="birthdayScreen" class="screen hidden">
+  <div class="card">
+    <h1 class="bday-title">Happy Birthday!</h1>
+
+    <!-- ✏️ NAME — replace "Someone Special" with their name -->
+    <h2 id="bdayName"> RIFUUUUUUU ✨</h2>
+
+    <div class="photo-frame">
+      <!-- 📸 PHOTO SLOT — replace src with your own photo link or filename
+           (e.g. src="photo.jpg" if the photo sits in the same folder as this file) -->
+      <img src="PHOTO.jpeg" alt="birthday photo">
+    </div>
+
+    <!-- 💌 MESSAGE — replace the text below with your own words -->
+    <p id="bdayMessage">May the years ahead unfold like a calm, sunlit road, bringing you health that stays strong and a heart that feels light. Live long, laugh often, and walk through every season surrounded by grace, peace, and endless blessings. Happy birthday! 💖</p>
+
+    <div class="gif-row">
+      <!-- 🎀 GIF SLOT 3 — replace src with your own gif link or filename -->
+      <img src="GIF 3.gif" alt="celebration gif">
+      <!-- 🎀 GIF SLOT 4 — replace src with your own gif link or filename -->
+      <img src="GIF 4.gif" alt="celebration gif">
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // 🔑 SECRET CODE — change the text between the quotes below
+  // ============================================================
+  const SECRET_CODE = "31122009";
+  // ============================================================
+
+  const codeInput  = document.getElementById('codeInput');
+  const unlockBtn   = document.getElementById('unlockBtn');
+  const errorMsg    = document.getElementById('errorMsg');
+  const lockScreen  = document.getElementById('lockScreen');
+  const bdayScreen  = document.getElementById('birthdayScreen');
+
+  function checkCode(){
+    if(codeInput.value.trim() === SECRET_CODE){
+      lockScreen.classList.add('hidden');
+      bdayScreen.classList.remove('hidden');
+      burstConfetti();
+    } else {
+      const card = lockScreen.querySelector('.card');
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      errorMsg.classList.remove('hidden');
+    }
+  }
+
+  unlockBtn.addEventListener('click', checkCode);
+  codeInput.addEventListener('keypress', e => { if(e.key === 'Enter') checkCode(); });
+
+  // floating background decorations
+  const floatEmojis = ['🎈','💖','✨','🎀','🌸'];
+  for(let i=0;i<16;i++){
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (1.4 + Math.random()*1.8) + 'rem';
+    el.style.animationDuration = (9 + Math.random()*9) + 's';
+    el.style.animationDelay = (Math.random()*10) + 's';
+    document.body.appendChild(el);
+  }
+
+  // confetti burst when unlocked
+  function burstConfetti(){
+    const colors = ['#ff6fa5','#ffd166','#06d6a0','#4cc9f0','#c879ff'];
+    for(let i=0;i<70;i++){
+      const c = document.createElement('div');
+      c.style.cssText = `position:fixed; top:-10px; left:${Math.random()*100}vw; width:8px; height:8px;
+        background:${colors[Math.floor(Math.random()*colors.length)]}; border-radius:50%;
+        z-index:999; pointer-events:none; transition:transform 2.4s ease-out, opacity 2.4s ease-out;`;
+      document.body.appendChild(c);
+      requestAnimationFrame(()=>{
+        c.style.transform = `translateY(${105+Math.random()*15}vh) rotate(${Math.random()*720}deg)`;
+        c.style.opacity = '0';
+      });
+      setTimeout(()=>c.remove(), 2500);
+    }
+  }
+</script>
+</body>
+</html>
